@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="styles.css">
+<script src="data.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">make.fun · token-radar-01 · $1,325 in USDC</p>
+    <h1>Token Launch Radar</h1>
+    <p class="lede">Every protocol DefiLlama tracks, filtered to the ones that still record
+      no token and are not a wrapped or staked product of one that trades —
+      ranked by what their launch would be worth.</p>
+    <div class="stats" id="stats"></div>
+    <p class="src" id="srcLine"></p>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Filter the board">
+    <label>Search <input id="q" type="search" placeholder="Protocol name…" autocomplete="off"></label>
+    <label>Category
+      <select id="cat"><option value="">All categories</option></select>
+    </label>
+    <label>Min TVL
+      <select id="minTvl">
+        <option value="0">Any</option>
+        <option value="10000000">$10M+</option>
+        <option value="50000000">$50M+</option>
+        <option value="100000000">$100M+</option>
+        <option value="500000000">$500M+</option>
+      </select>
+    </label>
+    <label>Min implied value
+      <select id="minImpl">
+        <option value="0">Any</option>
+        <option value="50000000">$50M+</option>
+        <option value="100000000">$100M+</option>
+        <option value="500000000">$500M+</option>
+        <option value="1000000000">$1B+</option>
+      </select>
+    </label>
+    <label>Confidence
+      <select id="conf">
+        <option value="">Any</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+    </label>
+    <label>Sort
+      <select id="sort">
+        <option value="implied">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </label>
+    <button id="reset" type="button">Reset</button>
+  </section>
+
+  <p class="count" id="count"></p>
+
+  <section class="board-wrap">
+    <table class="board" id="board">
+      <thead>
+        <tr>
+          <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th>
+          <th class="num">Implied value</th><th>Confidence</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+  <p class="more"><button id="showAll" type="button">Show full watchlist</button></p>
+
+  <section class="detail" id="detail" hidden>
+    <button class="close" id="closeDetail" type="button">Close ×</button>
+    <div id="detailBody"></div>
+  </section>
+
+  <section class="method">
+    <h2>How the ranking works</h2>
+    <ol>
+      <li><strong>Token check.</strong> A protocol is a candidate when DefiLlama records no
+        token for it: no CoinGecko id, no market cap, and no ticker as its symbol,
+        and no stablecoin ticker as its symbol or name. Versioned rows
+        (e.g. “Aave V3”) inherit the parent protocol’s token status.</li>
+      <li><strong>Wrapped / staked products out.</strong> Liquid-staking receipts, wrapped
+        BTC/ETH and similar derivatives are excluded — they are products of an asset
+        that already trades, not a new launch.</li>
+      <li><strong>Non-protocols out.</strong> Centralised exchanges, chains, bridges,
+        stablecoin issuers and other non-protocol categories are excluded. The sealed
+        snapshot carries every protocol at or above $5,000,000 TVL; the watchlist keeps
+        those that pass the token, wrapper and category rules, and covers all 40 slugs
+        on the snapshot’s house watchlist.</li>
+      <li><strong>Implied value.</strong> TVL × category multiple × momentum × breadth ×
+        maturity, capped at $3,000,000,000. The category multiple
+        is the median market-cap/TVL of tokenised peers in the same category; the
+        global median is used when a category has fewer than 5 peers. The multiple is
+        clamped to [0.2, 3.0]. Momentum follows 7-day TVL change (0.9–1.2), breadth
+        rewards multi-chain deployment (up to 1.10), and maturity adjusts by listing age
+        (0.95–1.05). The sealed snapshot carries no audit list and no TVL-reliability
+        flag, so no audit or reliability adjustment is applied.</li>
+      <li><strong>Farm plans</strong> are per-category playbooks: the on-chain actions a user
+        would take to build a usage history with the protocol.</li>
+    </ol>
+    <p class="fine">Educational, not financial advice. A token launch is never guaranteed,
+      points and seasons do not promise an airdrop, and farm steps carry real risk
+      (impermanent loss, liquidation, slashing). Never deposit more than you can
+      afford to lose. Data: the competition kit’s sealed DefiLlama snapshot,
+      fetched 2026-11-14 (758 protocols). A stablecoin listed under a
+      non-stablecoin category can still appear — see METHODOLOGY.md for the full
+      limitations.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Token Launch Radar · methodology v4 · built for make.fun competition
+    token-radar-01 · make.fun/bounty/token-radar-01</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
